@@ -1,0 +1,205 @@
+{% extends 'bases/base.html' %}
+{% load static %}
+
+{% block title %}
+بیمارستان لبافی نژاد
+{% endblock %}
+
+{% block page1 %}
+نمای کلی
+{% endblock %}
+
+{% block page2 %}
+نمای کلی
+{% endblock %}
+
+{% block contain %}
+<div class="row">
+    {% for card in cards %}
+    <div class="col-lg-3 col-sm-6 mb-lg-0" style="margin-bottom: 24px !important;">
+        <div class="card">
+            <div class="card-body p-3">
+                <div class="row">
+                    <div class="col-8">
+                        <div class="numbers">
+                            <p class="text-sm mb-0 text-capitalize font-weight-bold">{{ card.name }}</p>
+                            <h5 class="font-weight-bolder mb-0">
+                                {{ card.result }}
+                            </h5>
+                        </div>
+                    </div>
+                    <div class="col-4 text-start">
+                        <div class="icon icon-shape bg-primary shadow text-center border-radius-md"
+                            style="display: flex; justify-content: center; align-items: center;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                                style="color: #fff;" class="bi bi-person-heart" viewBox="0 0 16 16">
+                                <path d="M10 .5a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5.5.5 0 0 1-.5.5.5.5 0 0 0-.5.5V2a.5.5 0 0 0 .5.5h5A.5.5 0 0 0 11 2v-.5a.5.5 0 0 0-.5-.5.5.5 0 0 1-.5-.5"/>
+                                <path d="M4.085 1H3.5A1.5 1.5 0 0 0 2 2.5v12A1.5 1.5 0 0 0 3.5 16h9a1.5 1.5 0 0 0 1.5-1.5v-12A1.5 1.5 0 0 0 12.5 1h-.585q.084.236.085.5V2a1.5 1.5 0 0 1-1.5 1.5h-5A1.5 1.5 0 0 1 4 2v-.5q.001-.264.085-.5M10 7a1 1 0 1 1 2 0v5a1 1 0 1 1-2 0zm-6 4a1 1 0 1 1 2 0v1a1 1 0 1 1-2 0zm4-3a1 1 0 0 1 1 1v3a1 1 0 1 1-2 0V9a1 1 0 0 1 1-1"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+    <div class="col-12">
+        <div class="card mb-4" style="background-color: #FFF2EB;">
+            <div class="card-header pb-0" style="display: flex; justify-content: space-between; background-color: #FFF2EB;">
+                <h6>بیماران اخیر <span><a href="{% url 'patient_list' %}" style="font-size: small; color: #f97316;">مشاهده همه</a></span></h6>
+                <button
+                    style="background-color: #fff; border: 1px solid #f97316; border-radius: 0.5rem; color: #f97316; padding: 8px 32px; font-size: 0.75rem; font-weight: 700;">
+                    <a href="{% url 'patient_create' %}" style="color: #f97316;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor"
+                            class="bi bi-plus" viewBox="0 0 16 16">
+                            <path
+                                d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4" />
+                        </svg>
+                        افزودن بیمار
+                    </a>
+                </button>
+            </div>
+            <div class="card-body px-0 pt-0 pb-2">
+                <div class="table-responsive p-0">
+                    <table class="table align-items-center mb-0">
+                        <thead>
+                            <tr>
+                                <th
+                                    class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                    شناسه</th>
+                                <th
+                                    class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                    نام و نام خانوادگی (کد ملی)</th>
+                                <th
+                                    class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                    فرم پرستاری</th>
+                                <th
+                                    class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                    فرم پزشکی</th>
+                                <th
+                                    class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                    فرم های Combo Box</th>
+                                <th
+                                    class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                    فرم ارزیابی سلامت روان</th>
+                                <th
+                                    class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                    فرم ارزیابی تغذیه</th>
+                                <th
+                                    class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                    وضعیت نهایی</th>
+                                <th
+                                    class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">
+                                    اکشن</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if patients %}
+                            {% for patient in patients %}
+                            <tr>
+                                <td class="align-middle text-center">
+                                    <span class="text-secondary text-xs font-weight-bold">{{ patient.id }}</span>
+                                </td>
+                                <td class="align-middle text-center">
+                                    <span class="text-secondary text-xs font-weight-bold">{{ patient.first_name }} {{ patient.last_name }} ({{ patient.national_code }})</span>
+                                </td>
+                                {% if patient.patient_nurse_report %}
+                                <td class="align-middle text-center">
+                                    <a href="{% url 'nurse_report_update' patient.id %}" class="text-secondary text-xs font-weight-bold">✅ ثبت شده</a>
+                                </td>
+                                {% else %}
+                                <td class="align-middle text-center">
+                                    <a href="{% url 'nurse_report_create' patient.id %}" class="text-secondary text-xs font-weight-bold">❌ وارد نشده</a>
+                                </td>
+                                {% endif %}
+
+                                {% if patient.patient_doctor_report %}
+                                <td class="align-middle text-center">
+                                    <a href="{% url 'doctor_report_update' patient.id %}" class="text-secondary text-xs font-weight-bold">✅ ثبت شده</a>
+                                </td>
+                                {% else %}
+                                <td class="align-middle text-center">
+                                    <a href="{% url 'doctor_report_create' patient.id %}" class="text-secondary text-xs font-weight-bold">❌ وارد نشده</a>
+                                </td>
+                                {% endif %}
+
+                                {% if patient.patient_combo_box_report %}
+                                <td class="align-middle text-center">
+                                    <a href="{% url 'combobox_report_update' patient.id %}" class="text-secondary text-xs font-weight-bold">✅ ثبت شده</a>
+                                </td>
+                                {% else %}
+                                <td class="align-middle text-center">
+                                    <a href="{% url 'combobox_report_create' patient.id %}" class="text-secondary text-xs font-weight-bold">❌ وارد نشده</a>
+                                </td>
+                                {% endif %}
+
+                                {% if patient.patient_mental_health_report %}
+                                <td class="align-middle text-center">
+                                    <a href="{% url 'mental_health_report_update' patient.id %}" class="text-secondary text-xs font-weight-bold">✅ ثبت شده</a>
+                                </td>
+                                {% else %}
+                                <td class="align-middle text-center">
+                                    <a href="{% url 'mental_health_report_create' patient.id %}" class="text-secondary text-xs font-weight-bold">❌ وارد نشده</a>
+                                </td>
+                                {% endif %}
+
+                                {% if patient.patient_nutrition_report %}
+                                <td class="align-middle text-center">
+                                    <a href="{% url 'nutrition_report_update' patient.id %}" class="text-secondary text-xs font-weight-bold">✅ ثبت شده</a>
+                                </td>
+                                {% else %}
+                                <td class="align-middle text-center">
+                                    <a href="{% url 'nutrition_report_create' patient.id %}" class="text-secondary text-xs font-weight-bold">❌ وارد نشده</a>
+                                </td>
+                                {% endif %}
+
+                                {% if patient.total_score %}
+                                <td class="align-middle text-center">
+                                    <span class="text-secondary text-xs font-weight-bold">{{ patient.analysis_data.level }} ({{ patient.total_score }})</span>
+                                </td>
+                                {% else %}
+                                <td class="align-middle text-center">
+                                    <span class="text-secondary text-xs font-weight-bold">---</span>
+                                </td>
+                                {% endif %}
+                                <td class="align-middle text-center">
+                                    <a href="{% url 'patient_detail' patient.id %}" title="جزئیات" style="padding: 0 4px;">
+                                        <span class="text-secondary text-xs font-weight-bold">
+                                            <svg style="color: #f97316; cursor: pointer;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-eye" viewBox="0 0 16 16">
+                                                <path d="M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8M1.173 8a13 13 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5s3.879 1.168 5.168 2.457A13 13 0 0 1 14.828 8q-.086.13-.195.288c-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5s-3.879-1.168-5.168-2.457A13 13 0 0 1 1.172 8z"/>
+                                                <path d="M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0"/>
+                                            </svg>
+                                        </span>
+                                    </a>
+                                    <a href="{% url 'patient_update' patient.id %}" title="ویرایش" style="padding: 0 4px;">
+                                        <span class="text-secondary text-xs font-weight-bold">
+                                            <svg style="color: #16C47F; cursor: pointer;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pencil" viewBox="0 0 16 16">
+                                                <path d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325"/>
+                                            </svg>
+                                        </span>
+                                    </a>
+                                    <a href="{% url 'patient_delete' patient.id %}" title="حذف" style="padding: 0 4px;">
+                                        <span class="text-secondary text-xs font-weight-bold">
+                                            <svg style="color: #C5172E; cursor: pointer;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash3" viewBox="0 0 16 16">
+                                                <path d="M6.5 1h3a.5.5 0 0 1 .5.5v1H6v-1a.5.5 0 0 1 .5-.5M11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3A1.5 1.5 0 0 0 5 1.5v1H1.5a.5.5 0 0 0 0 1h.538l.853 10.66A2 2 0 0 0 4.885 16h6.23a2 2 0 0 0 1.994-1.84l.853-10.66h.538a.5.5 0 0 0 0-1zm1.958 1-.846 10.58a1 1 0 0 1-.997.92h-6.23a1 1 0 0 1-.997-.92L3.042 3.5zm-7.487 1a.5.5 0 0 1 .528.47l.5 8.5a.5.5 0 0 1-.998.06L5 5.03a.5.5 0 0 1 .47-.53Zm5.058 0a.5.5 0 0 1 .47.53l-.5 8.5a.5.5 0 1 1-.998-.06l.5-8.5a.5.5 0 0 1 .528-.47M8 4.5a.5.5 0 0 1 .5.5v8.5a.5.5 0 0 1-1 0V5a.5.5 0 0 1 .5-.5"/>
+                                            </svg>
+                                        </span>
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                            {% else %}
+                            <tr>
+                                <td colspan="10" class="align-middle text-center">
+                                    <span class="text-secondary text-xs font-weight-bold">موردی یافت نشد</span>
+                                </td>
+                            </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

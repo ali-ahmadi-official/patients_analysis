@@ -1,0 +1,181 @@
+{% extends 'bases/base.html' %}
+{% load static %}
+
+{% block title %}
+فرم بیمار
+{% endblock %}
+
+{% block page1 %}
+بیماران
+{% endblock %}
+
+{% block page2 %}
+فرم بیمار
+{% endblock %}
+
+{% block contain %}
+<div class="row">
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <h3 style="margin-bottom: 20px;">فرم بیمار</h3>
+
+        {% if form.non_field_errors %}
+        {% for error in form.non_field_errors %}
+        <p class="error">{{ error }}</p>
+        {% endfor %}
+        {% endif %}
+
+        <div class="my-grid">
+            <div>
+                <label>{{ form.first_name.label }}</label>
+                <div class="mb-3">
+                    <input type="text" id="first_name" name="first_name" class="form-control" {% if form.first_name.value %} value="{{ form.first_name.value }}" {% endif %}>
+                </div>
+                {% if form.first_name.errors %}
+                {% for error in form.first_name.errors %}
+                <p class="error">{{ error }}</p>
+                {% endfor %}
+                {% endif %}
+            </div>
+            <div>
+                <label>{{ form.last_name.label }}</label>
+                <div class="mb-3">
+                    <input type="text" id="last_name" name="last_name" class="form-control" {% if form.last_name.value %} value="{{ form.last_name.value }}" {% endif %}>
+                </div>
+                {% if form.last_name.errors %}
+                {% for error in form.last_name.errors %}
+                <p class="error">{{ error }}</p>
+                {% endfor %}
+                {% endif %}
+            </div>
+            <div>
+                <label>{{ form.father_name.label }}</label>
+                <div class="mb-3">
+                    <input type="text" id="father_name" name="father_name" class="form-control" {% if form.father_name.value %} value="{{ form.father_name.value }}" {% endif %}>
+                </div>
+                {% if form.father_name.errors %}
+                {% for error in form.father_name.errors %}
+                <p class="error">{{ error }}</p>
+                {% endfor %}
+                {% endif %}
+            </div>
+            <div>
+                <label>{{ form.national_code.label }}</label>
+                <div class="mb-3">
+                    <input type="text" id="national_code" name="national_code" class="form-control" {% if form.national_code.value %} value="{{ form.national_code.value }}" {% endif %}>
+                </div>
+                {% if form.national_code.errors %}
+                {% for error in form.national_code.errors %}
+                <p class="error">{{ error }}</p>
+                {% endfor %}
+                {% endif %}
+            </div>
+            <div>
+                <label>{{ form.birth_date.label }}</label>
+                <div class="mb-3">
+                    {{ form.birth_date }}
+                </div>
+                {% if form.birth_date.errors %}
+                {% for error in form.birth_date.errors %}
+                <p class="error">{{ error }}</p>
+                {% endfor %}
+                {% endif %}
+            </div>
+            <div>
+                <label>{{ form.gender.label }}</label>
+                <div class="mb-3">
+                    <select name="gender" id="gender" class="form-control">
+                        {% for choice in form.gender.field.choices %}
+                        <option value="{{ choice.0 }}" {% if form.gender.value == choice.0 %}selected{% endif %}>
+                            {{ choice.1 }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                {% if form.gender.errors %}
+                {% for error in form.gender.errors %}
+                <p class="error">{{ error }}</p>
+                {% endfor %}
+                {% endif %}
+            </div>
+            <div>
+                <label>{{ form.marital_status.label }}</label>
+                <div class="mb-3">
+                    <select name="marital_status" id="marital_status" class="form-control">
+                        {% for choice in form.marital_status.field.choices %}
+                        <option value="{{ choice.0 }}" {% if form.marital_status.value == choice.0 %}selected{% endif %}>
+                            {{ choice.1 }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                {% if form.marital_status.errors %}
+                {% for error in form.marital_status.errors %}
+                <p class="error">{{ error }}</p>
+                {% endfor %}
+                {% endif %}
+            </div>
+            <div>
+                <label>{{ form.number_of_children.label }}</label>
+                <div class="mb-3">
+                    <input type="number" id="number_of_children" name="number_of_children" class="form-control" {% if form.number_of_children.value %} value="{{ form.number_of_children.value }}" {% endif %}>
+                </div>
+                {% if form.number_of_children.errors %}
+                {% for error in form.number_of_children.errors %}
+                <p class="error">{{ error }}</p>
+                {% endfor %}
+                {% endif %}
+            </div>
+            <div>
+                <label>{{ form.education.label }}</label>
+                <div class="mb-3">
+                    <select name="education" id="education" class="form-control">
+                        {% for choice in form.education.field.choices %}
+                        <option value="{{ choice.0 }}" {% if form.education.value == choice.0 %}selected{% endif %}>
+                            {{ choice.1 }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                {% if form.education.errors %}
+                {% for error in form.education.errors %}
+                <p class="error">{{ error }}</p>
+                {% endfor %}
+                {% endif %}
+            </div>
+            <div>
+                <label>{{ form.job.label }}</label>
+                <div class="mb-3">
+                    <input type="text" id="job" name="job" class="form-control" {% if form.job.value %} value="{{ form.job.value }}" {% endif %}>
+                </div>
+                {% if form.job.errors %}
+                {% for error in form.job.errors %}
+                <p class="error">{{ error }}</p>
+                {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="text-center">
+            <button type="submit" class="btn bg-gradient-info w-100 mt-4 mb-0">ثبت جزئیات بیمار</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    jalaliDatepicker.startWatch();
+
+    const inputFile = document.getElementById('profile_image_input');
+    const previewImage = document.getElementById('profile_image_preview');
+    inputFile.addEventListener('change', function () {
+        const file = this.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                previewImage.src = e.target.result;
+            }
+            reader.readAsDataURL(file);
+        }
+    }); 
+</script>
+{% endblock %}

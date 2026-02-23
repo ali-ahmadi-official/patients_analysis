@@ -1,0 +1,126 @@
+{% extends 'bases/base.html' %}
+{% load static %}
+
+{% block title %}
+فرم پزشکی
+{% endblock %}
+
+{% block page1 %}
+فرم های ارزیابی
+{% endblock %}
+
+{% block page2 %}
+فرم پزشکی
+{% endblock %}
+
+{% block contain %}
+<div class="row">
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <h3 style="margin-bottom: 20px;">فرم پزشکی</h3>
+
+        {% if form.non_field_errors %}
+        {% for error in form.non_field_errors %}
+        <p class="error">{{ error }}</p>
+        {% endfor %}
+        {% endif %}
+
+        <div class="my-grid">
+            <div>
+                <label>{{ form.examination_date.label }}</label>
+                <div class="mb-3">
+                    {{ form.examination_date }}
+                </div>
+                {% if form.examination_date.errors %}
+                    {% for error in form.examination_date.errors %}
+                        <p class="error">{{ error }}</p>
+                    {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+
+        <h5 class="mt-4 mb-2">نتایج معاینه پزشک</h5>
+        <div class="my-grid" style="grid-template-columns: repeat(2, 1fr);">
+            <div>
+                <label>{{ form.heart.label }}</label>
+                {{ form.heart }}
+                {% if form.heart.errors %}
+                    {% for error in form.heart.errors %}
+                        <p class="error">{{ error }}</p>
+                    {% endfor %}
+                {% endif %}
+            </div>
+
+            <div>
+                <label>{{ form.lung.label }}</label>
+                {{ form.lung }}
+                {% if form.lung.errors %}
+                    {% for error in form.lung.errors %}
+                        <p class="error">{{ error }}</p>
+                    {% endfor %}
+                {% endif %}
+            </div>
+
+            <div>
+                <label>{{ form.belly.label }}</label>
+                {{ form.belly }}
+                {% if form.belly.errors %}
+                    {% for error in form.belly.errors %}
+                        <p class="error">{{ error }}</p>
+                    {% endfor %}
+                {% endif %}
+            </div>
+
+            <div>
+                <label>{{ form.thyroid.label }}</label>
+                {{ form.thyroid }}
+                {% if form.thyroid.errors %}
+                    {% for error in form.thyroid.errors %}
+                        <p class="error">{{ error }}</p>
+                    {% endfor %}
+                {% endif %}
+            </div>
+
+            <div>
+                <label>{{ form.ECG.label }}</label>
+                {{ form.ECG }}
+                {% if form.ECG.errors %}
+                    {% for error in form.ECG.errors %}
+                        <p class="error">{{ error }}</p>
+                    {% endfor %}
+                {% endif %}
+            </div>
+
+            <div>
+                <label>{{ form.others.label }}</label>
+                {{ form.others }}
+                {% if form.others.errors %}
+                    {% for error in form.others.errors %}
+                        <p class="error">{{ error }}</p>
+                    {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="text-center">
+            <button type="submit" class="btn bg-gradient-info w-100 mt-4 mb-0">ثبت جزئیات فرم پزشکی</button>
+        </div>
+    </form>
+</div>
+<script>
+    jalaliDatepicker.startWatch();
+
+    const inputFile = document.getElementById('profile_image_input');
+    const previewImage = document.getElementById('profile_image_preview');
+    inputFile.addEventListener('change', function () {
+        const file = this.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                previewImage.src = e.target.result;
+            }
+            reader.readAsDataURL(file);
+        }
+    }); 
+</script>
+{% endblock %}

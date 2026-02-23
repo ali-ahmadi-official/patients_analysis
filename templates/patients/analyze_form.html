@@ -1,0 +1,80 @@
+{% extends 'bases/base.html' %}
+{% load static %}
+
+{% block title %}
+فرم آنالیز
+{% endblock %}
+
+{% block page1 %}
+بیماران
+{% endblock %}
+
+{% block page2 %}
+فرم آنالیز
+{% endblock %}
+
+{% block contain %}
+<div class="row">
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <h3 style="margin-bottom: 20px;">فرم آنالیز</h3>
+
+        {% if form.non_field_errors %}
+        {% for error in form.non_field_errors %}
+        <p class="error">{{ error }}</p>
+        {% endfor %}
+        {% endif %}
+
+        <div class="my-grid" style="grid-template-columns: repeat(3, 1fr);">
+            <div>
+                <label>{{ form.total_status.label }}</label>
+                {{ form.total_status }}
+                {% if form.total_status.errors %}
+                {% for error in form.total_status.errors %}
+                <p class="error">{{ error }}</p>
+                {% endfor %}
+                {% endif %}
+            </div>
+            <div>
+                <label>{{ form.start.label }}</label>
+                {{ form.start }}
+                {% if form.start.errors %}
+                {% for error in form.start.errors %}
+                <p class="error">{{ error }}</p>
+                {% endfor %}
+                {% endif %}
+            </div>
+            <div>
+                <label>{{ form.end.label }}</label>
+                {{ form.end }}
+                {% if form.end.errors %}
+                {% for error in form.end.errors %}
+                <p class="error">{{ error }}</p>
+                {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="text-center">
+            <button type="submit" class="btn bg-gradient-info w-100 mt-4 mb-0">ثبت فرم آنالیز</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    jalaliDatepicker.startWatch();
+
+    const inputFile = document.getElementById('profile_image_input');
+    const previewImage = document.getElementById('profile_image_preview');
+    inputFile.addEventListener('change', function () {
+        const file = this.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                previewImage.src = e.target.result;
+            }
+            reader.readAsDataURL(file);
+        }
+    }); 
+</script>
+{% endblock %}

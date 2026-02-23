@@ -1,0 +1,102 @@
+{% extends 'bases/base.html' %}
+{% load static %}
+
+{% block title %}
+فرم امتیازدهی Combo Box
+{% endblock %}
+
+{% block page1 %}
+فرم های ارزیابی
+{% endblock %}
+
+{% block page2 %}
+فرم امتیازدهی Combo Box
+{% endblock %}
+
+{% block contain %}
+<div class="row">
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <h3 style="margin-bottom: 20px;">فرم امتیازدهی ریسک (Combo Box)</h3>
+
+        {% if form.non_field_errors %}
+        {% for error in form.non_field_errors %}
+        <p class="error">{{ error }}</p>
+        {% endfor %}
+        {% endif %}
+
+        <div class="my-grid" style="grid-template-columns: repeat(2, 1fr);">
+            <div>
+                <label>{{ form.high_blood_pressure.label }}</label>
+                <div class="mb-3">
+                    {{ form.high_blood_pressure }}
+                </div>
+                {% if form.high_blood_pressure.errors %}
+                    {% for error in form.high_blood_pressure.errors %}
+                        <p class="error">{{ error }}</p>
+                    {% endfor %}
+                {% endif %}
+            </div>
+            <div>
+                <label>{{ form.diabetes.label }}</label>
+                <div class="mb-3">
+                    {{ form.diabetes }}
+                </div>
+                {% if form.diabetes.errors %}
+                    {% for error in form.diabetes.errors %}
+                        <p class="error">{{ error }}</p>
+                    {% endfor %}
+                {% endif %}
+            </div>
+            <div>
+                <label>{{ form.hyperlipidemia.label }}</label>
+                <div class="mb-3">
+                    {{ form.hyperlipidemia }}
+                </div>
+                {% if form.hyperlipidemia.errors %}
+                    {% for error in form.hyperlipidemia.errors %}
+                        <p class="error">{{ error }}</p>
+                    {% endfor %}
+                {% endif %}
+            </div>
+            <div>
+                <label>{{ form.smoking.label }}</label>
+                <div class="mb-3">
+                    {{ form.smoking }}
+                </div>
+                {% if form.smoking.errors %}
+                    {% for error in form.smoking.errors %}
+                        <p class="error">{{ error }}</p>
+                    {% endfor %}
+                {% endif %}
+            </div>
+            <div>
+                <label>{{ form.family_history.label }}</label>
+                <div class="mb-3">
+                    {{ form.family_history }}
+                </div>
+                {% if form.family_history.errors %}
+                    {% for error in form.family_history.errors %}
+                        <p class="error">{{ error }}</p>
+                    {% endfor %}
+                {% endif %}
+            </div>
+            <div>
+                <label>{{ form.daily_activity.label }}</label>
+                <div class="mb-3">
+                    {{ form.daily_activity }}
+                </div>
+                {% if form.daily_activity.errors %}
+                    {% for error in form.daily_activity.errors %}
+                        <p class="error">{{ error }}</p>
+                    {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="text-center">
+            <button type="submit" class="btn bg-gradient-info w-100 mt-4 mb-0">ثبت جزئیات فرم های Combo Box</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

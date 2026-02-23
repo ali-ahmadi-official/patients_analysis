@@ -1,0 +1,30 @@
+{% extends 'bases/base.html' %}
+{% load static %}
+
+{% block title %}
+حذف بیمار: {{ patient.first_name }} {{ patient.last_name }}
+{% endblock %}
+
+{% block page1 %}
+بیماران
+{% endblock %}
+
+{% block page2 %}
+حذف بیمار: {{ patient.first_name }} {{ patient.last_name }}
+{% endblock %}
+
+{% block contain %}
+<div class="row" style="text-align: center; padding-top: 50px;">
+    <h5 style="color: #f97316;">
+        آیا از حذف بیمار: {{ patient.first_name }} {{ patient.last_name }} با کد ملی {{ patient.national_code }} اطمینان
+        دارید؟
+    </h5>
+
+    <form method="post"> {% csrf_token %}
+        <br>
+        <br>
+        <button class="btn btn-netcopy_net" style="margin-left: 10px; color: red;">تایید و حذف</button>
+        <a href="{% url 'patient_list' %}">بیخیال!</a>
+    </form>
+</div>
+{% endblock %}

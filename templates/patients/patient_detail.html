@@ -1,0 +1,508 @@
+{% extends 'bases/base.html' %}
+{% load static %}
+
+{% block title %}
+جزئیات بیمار: {{ patient.first_name }} {{ patient.last_name }}
+{% endblock %}
+
+{% block page1 %}
+گیرندگان
+{% endblock %}
+
+{% block page2 %}
+جزئیات بیمار: {{ patient.first_name }} {{ patient.last_name }}
+{% endblock %}
+
+{% block contain %}
+<div class="row">
+    <div style="display: flex; width: 100%; justify-content: space-between;">
+        <h3 style="margin-bottom: 20px;">جزئیات</h3>
+
+        <button
+            style="background-color: #fff; border: 1px solid #16C47F; border-radius: 0.5rem; color: #16C47F; padding: 8px 32px; font-size: 0.75rem; font-weight: 700;">
+            <svg style="margin-left: 3px;" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor"
+                class="bi bi-pen" viewBox="0 0 16 16">
+                <path
+                    d="m13.498.795.149-.149a1.207 1.207 0 1 1 1.707 1.708l-.149.148a1.5 1.5 0 0 1-.059 2.059L4.854 14.854a.5.5 0 0 1-.233.131l-4 1a.5.5 0 0 1-.606-.606l1-4a.5.5 0 0 1 .131-.232l9.642-9.642a.5.5 0 0 0-.642.056L6.854 4.854a.5.5 0 1 1-.708-.708L9.44.854A1.5 1.5 0 0 1 11.5.796a1.5 1.5 0 0 1 1.998-.001m-.644.766a.5.5 0 0 0-.707 0L1.95 11.756l-.764 3.057 3.057-.764L14.44 3.854a.5.5 0 0 0 0-.708z" />
+            </svg>
+            <a href="{% url 'patient_update' patient.id %}" style="color: #16C47F;">ویرایش {{ patient.first_name }} {{ patient.last_name }}</a>
+        </button>
+    </div>
+
+    <div class="text-center">
+        <div
+            {% if patient.analysis_data.color == "#6c757d" %}
+            style="background-color: #fff; border: 1px solid #6c757d; border-radius: 0.5rem; color: #6c757d; padding: 8px 32px; font-size: 1rem; font-weight: 700; margin-top: 40px;"
+            {% elif patient.analysis_data.color == "#28a745" %}
+            style="background-color: #fff; border: 1px solid #28a745; border-radius: 0.5rem; color: #28a745; padding: 8px 32px; font-size: 1rem; font-weight: 700; margin-top: 40px;"
+            {% elif patient.analysis_data.color == "#ffc107" %}
+            style="background-color: #fff; border: 1px solid #ffc107; border-radius: 0.5rem; color: #ffc107; padding: 8px 32px; font-size: 1rem; font-weight: 700; margin-top: 40px;"
+            {% elif patient.analysis_data.color == "#fd7e14" %}
+            style="background-color: #fff; border: 1px solid #fd7e14; border-radius: 0.5rem; color: #fd7e14; padding: 8px 32px; font-size: 1rem; font-weight: 700; margin-top: 40px;"
+            {% elif patient.analysis_data.color == "#dc3545" %}
+            style="background-color: #fff; border: 1px solid #dc3545; border-radius: 0.5rem; color: #dc3545; padding: 8px 32px; font-size: 1rem; font-weight: 700; margin-top: 40px;"
+            {% elif patient.analysis_data.color == "#8b0000" %}
+            style="background-color: #fff; border: 1px solid #8b0000; border-radius: 0.5rem; color: #8b0000; padding: 8px 32px; font-size: 1rem; font-weight: 700; margin-top: 40px;"
+            {% else %}
+            style="background-color: #fff; border: 1px solid #6f42c1; border-radius: 0.5rem; color: #6f42c1; padding: 8px 32px; font-size: 1rem; font-weight: 700; margin-top: 40px;"
+            {% endif %}
+            >
+                <span dir="ltr" style="font-size: large;">
+                    <svg style="margin-right: 8px; margin-bottom: 5px;" xmlns="http://www.w3.org/2000/svg" width="25" height="25"
+                        fill="currentColor" class="bi bi-clipboard2-heart-fill" viewBox="0 0 16 16">
+                        <path fill-rule="evenodd"
+                            d="M10.058.501a.5.5 0 0 0-.5-.501h-2.98c-.276 0-.5.225-.5.501A.5.5 0 0 1 5.582 1a.497.497 0 0 0-.497.497V2a.5.5 0 0 0 .5.5h4.968a.5.5 0 0 0 .5-.5v-.503A.497.497 0 0 0 10.555 1a.5.5 0 0 1-.497-.499" />
+                        <path fill-rule="evenodd"
+                            d="M4.174 1h-.57a1.5 1.5 0 0 0-1.5 1.5v12a1.5 1.5 0 0 0 1.5 1.5h9a1.5 1.5 0 0 0 1.5-1.5v-12a1.5 1.5 0 0 0-1.5-1.5h-.642q.084.236.085.5V2c0 .828-.668 1.5-1.492 1.5H5.581A1.496 1.496 0 0 1 4.09 2v-.5q.001-.264.085-.5Zm3.894 5.482c1.656-1.673 5.795 1.254 0 5.018-5.795-3.764-1.656-6.69 0-5.018" />
+                    </svg>
+                </span>
+                نتیجه نهایی: {{ patient.total_score }} / {{ patient.analysis_data.level }} / {{ patient.analysis_data.advice }}
+        </div>
+    </div>
+
+    <div class="my-grid mt-4" style="grid-template-columns: repeat(5, 1fr); background-color: #fff; border: 1px solid #f97316; border-radius: 0.5rem; padding: 20px;">
+        <div>
+            <label>نام و نام خانوادگی</label>
+            <input class="form-control" value="{{ patient.first_name }} {{ patient.last_name }}" disabled>
+        </div>
+        <div>
+            <label>نام پدر</label>
+            <input class="form-control" value="{{ patient.father_name }}" disabled>
+        </div>
+        <div>
+            <label>کد ملی</label>
+            <input class="form-control" value="{{ patient.national_code }}" disabled>
+        </div>
+        <div>
+            <label>تاریخ تولد</label>
+            <input class="form-control" value="{{ patient.birth_date }}" disabled>
+        </div>
+        <div>
+            <label>جنسیت</label>
+            <input class="form-control" value="{{ patient.gender }}" disabled>
+        </div>
+        <div>
+            <label>وضعیت تاهل</label>
+            <input class="form-control" value="{{ patient.marital_status }}" disabled>
+        </div>
+        <div>
+            <label>تعداد فرزند</label>
+            <input class="form-control" value="{{ patient.number_of_children }}" disabled>
+        </div>
+        <div>
+            <label>تحصیلات</label>
+            <input class="form-control" value="{{ patient.education }}" disabled>
+        </div>
+        <div>
+            <label>شغل</label>
+            <input class="form-control" value="{{ patient.job }}" disabled>
+        </div>
+    </div>
+    <h5 class="mt-4 mb-2">فرم پرستاری</h5>
+    {% if patient.patient_nurse_report %}
+    <div class="my-grid" style="grid-template-columns: repeat(3, 1fr); background-color: #fff; border: 1px solid #f97316; border-radius: 0.5rem; padding: 20px;">
+        <div>
+            <label>قد (سانتی متر)</label>
+            <input class="form-control" value="{{ patient.patient_nurse_report.height }}" disabled>
+        </div>
+        <div>
+            <label>وزن (کیلوگرم)</label>
+            <input class="form-control" value="{{ patient.patient_nurse_report.weight }}" disabled>
+        </div>
+        <div>
+            <label>شاخص توده بدنی</label>
+            <input class="form-control" value="{{ patient.patient_nurse_report.BMI }}" disabled>
+        </div>
+        <div>
+            <label>دور شکم (سانتی متر)</label>
+            <input class="form-control" value="{{ patient.patient_nurse_report.abdominal_circumference }}" disabled>
+        </div>
+        <div>
+            <label>دور باسن (سانتی متر)</label>
+            <input class="form-control" value="{{ patient.patient_nurse_report.hips_circumference }}" disabled>
+        </div>
+        <div>
+            <label>نسبت دور شکم به دور باسن</label>
+            <input class="form-control" value="{{ patient.patient_nurse_report.WHR }}" disabled>
+        </div>
+    </div>
+    <h6 class="mt-4 mb-2">سوابق بیماری</h6>
+    <div class="my-grid" style="grid-template-columns: repeat(4, 1fr); background-color: #fff; border: 1px solid #f97316; border-radius: 0.5rem; padding: 20px;">
+        <div>
+            <label>دیابت</label>
+            {% if patient.patient_nurse_report.diabetes %}
+            <input class="form-control" value="✅ بله" disabled>
+            {% else %}
+            <input class="form-control" value="❌ خیر" disabled>
+            {% endif %}
+        </div>
+        <div>
+            <label>فشار خون بالا</label>
+            {% if patient.patient_nurse_report.high_blood_pressure %}
+            <input class="form-control" value="✅ بله" disabled>
+            {% else %}
+            <input class="form-control" value="❌ خیر" disabled>
+            {% endif %}
+        </div>
+        <div>
+            <label>بیماری ایسکمیک قلبی</label>
+            {% if patient.patient_nurse_report.ischemic_heart_disease %}
+            <input class="form-control" value="✅ بله" disabled>
+            {% else %}
+            <input class="form-control" value="❌ خیر" disabled>
+            {% endif %}
+        </div>
+        <div>
+            <label>مصرف دخانیات</label>
+            {% if patient.patient_nurse_report.smoking %}
+            <input class="form-control" value="✅ بله" disabled>
+            {% else %}
+            <input class="form-control" value="❌ خیر" disabled>
+            {% endif %}
+        </div>
+        <div>
+            <label>آسم</label>
+            {% if patient.patient_nurse_report.asthma %}
+            <input class="form-control" value="✅ بله" disabled>
+            {% else %}
+            <input class="form-control" value="❌ خیر" disabled>
+            {% endif %}
+        </div>
+        <div>
+            <label>آلرژی</label>
+            {% if patient.patient_nurse_report.allergy %}
+            <input class="form-control" value="✅ بله" disabled>
+            {% else %}
+            <input class="form-control" value="❌ خیر" disabled>
+            {% endif %}
+        </div>
+        <div>
+            <label>منوپوز در بانوان</label>
+            {% if patient.patient_nurse_report.menopause_in_women %}
+            <input class="form-control" value="✅ بله" disabled>
+            {% else %}
+            <input class="form-control" value="❌ خیر" disabled>
+            {% endif %}
+        </div>
+        <div>
+            <label>معلولیت جسمانی</label>
+            {% if patient.patient_nurse_report.physical_disability %}
+            <input class="form-control" value="✅ بله" disabled>
+            {% else %}
+            <input class="form-control" value="❌ خیر" disabled>
+            {% endif %}
+        </div>
+        <div style="grid-column: 1 / span 4;">
+            <label>سایر بیماری ها</label>
+            <textarea class="form-control" disabled>{{ patient.patient_nurse_report.other_diseases }}</textarea>
+        </div>
+    </div>
+    <h6 class="mt-4 mb-2">ثبت فشار خون</h6>
+    <div class="my-grid" style="grid-template-columns: repeat(2, 1fr); background-color: #fff; border: 1px solid #f97316; border-radius: 0.5rem; padding: 20px;">
+        <div>
+            <label>سیستولیک نوبت اول</label>
+            <input class="form-control" value="{{ patient.patient_nurse_report.systolic_1 }}" disabled>
+        </div>
+        <div>
+            <label>دیاستولیک نوبت اول</label>
+            <input class="form-control" value="{{ patient.patient_nurse_report.diastolic_1 }}" disabled>
+        </div>
+        <div>
+            <label>سیستولیک نوبت دوم</label>
+            <input class="form-control" value="{{ patient.patient_nurse_report.systolic_2 }}" disabled>
+        </div>
+        <div>
+            <label>دیاستولیک نوبت دوم</label>
+            <input class="form-control" value="{{ patient.patient_nurse_report.diastolic_2 }}" disabled>
+        </div>
+    </div>
+    <h6 class="mt-4 mb-2">نتایج آزمایشات</h6>
+    <div class="my-grid" style="grid-template-columns: repeat(2, 1fr); background-color: #fff; border: 1px solid #f97316; border-radius: 0.5rem; padding: 20px;">
+        <div>
+            <label>FBS</label>
+            <input class="form-control" value="{{ patient.patient_nurse_report.FBS }}" disabled>
+        </div>
+        <div>
+            <label>HbA1c</label>
+            <input class="form-control" value="{{ patient.patient_nurse_report.HbA1c }}" disabled>
+        </div>
+        <div>
+            <label>LDL</label>
+            <input class="form-control" value="{{ patient.patient_nurse_report.LDL }}" disabled>
+        </div>
+        <div>
+            <label>HDL</label>
+            <input class="form-control" value="{{ patient.patient_nurse_report.HDL }}" disabled>
+        </div>
+        <div style="grid-column: 1 / span 2;">
+            <label>سایر آزمایشات</label>
+            <textarea class="form-control" disabled>{{ patient.patient_nurse_report.other_tests }}</textarea>
+        </div>
+    </div>
+    {% else %}
+    <div class="text-center">
+        <a herf="{% url 'nurse_report_create' patient.id %}" class="btn bg-gradient-info w-100 mt-4 mb-0">وارد نشده، برای ایجاد فرم کلیک کنید</a>
+    </div>
+    {% endif %}
+    
+    <h5 class="mt-4 mb-2">فرم پزشکی</h5>
+    {% if patient.patient_doctor_report %}
+    <div class="my-grid" style="grid-template-columns: repeat(4, 1fr); background-color: #fff; border: 1px solid #f97316; border-radius: 0.5rem; padding: 20px;">
+        <div>
+            <label>تاریخ معاینه</label>
+            <input class="form-control" value="{{ patient.patient_doctor_report.examination_date }}" disabled>
+        </div>
+    </div>
+    <h6 class="mt-4 mb-2">نتایج معاینه پزشک</h6>
+    <div class="my-grid" style="grid-template-columns: repeat(2, 1fr); background-color: #fff; border: 1px solid #f97316; border-radius: 0.5rem; padding: 20px;">
+        <div>
+            <label>نکات مثبت در معاینه قلب</label>
+            <textarea class="form-control" disabled>{{ patient.patient_doctor_report.heart }}</textarea>
+        </div>
+        <div>
+            <label>نکات مثبت در معاینه ریه</label>
+            <textarea class="form-control" disabled>{{ patient.patient_doctor_report.lung }}</textarea>
+        </div>
+        <div>
+            <label>نکات مثبت در معاینه شکم</label>
+            <textarea class="form-control" disabled>{{ patient.patient_doctor_report.belly }}</textarea>
+        </div>
+        <div>
+            <label>نکات مثبت در معاینه تیروئید</label>
+            <textarea class="form-control" disabled>{{ patient.patient_doctor_report.thyroid }}</textarea>
+        </div>
+        <div>
+            <label>نکات مثبت در ECG</label>
+            <textarea class="form-control" disabled>{{ patient.patient_doctor_report.ECG }}</textarea>
+        </div>
+        <div>
+            <label>نکات مثبت در سایر معاینات و آزمایشات</label>
+            <textarea class="form-control" disabled>{{ patient.patient_doctor_report.others }}</textarea>
+        </div>
+    </div>
+    {% else %}
+    <div class="text-center">
+        <a herf="{% url 'doctor_report_create' patient.id %}" class="btn bg-gradient-info w-100 mt-4 mb-0">وارد نشده، برای ایجاد فرم کلیک کنید</a>
+    </div>
+    {% endif %}
+
+    <h5 class="mt-4 mb-2">فرم های Combo Box</h5>
+    {% if patient.patient_combo_box_report %}
+    <div class="my-grid" style="grid-template-columns: repeat(2, 1fr); background-color: #fff; border: 1px solid #f97316; border-radius: 0.5rem; padding: 20px;">
+        <div>
+            <label>فشار خون بالا</label>
+            <input class="form-control" value="{{ patient.patient_combo_box_report.get_high_blood_pressure_display }}" disabled>
+        </div>
+        <div>
+            <label>دیابت</label>
+            <input class="form-control" value="{{ patient.patient_combo_box_report.get_diabetes_display }}" disabled>
+        </div>
+        <div>
+            <label>هیپرلیپیدمی</label>
+            <input class="form-control" value="{{ patient.patient_combo_box_report.get_hyperlipidemia_display }}" disabled>
+        </div>
+        <div>
+            <label>مصرف دخانیات</label>
+            <input class="form-control" value="{{ patient.patient_combo_box_report.get_smoking_display }}" disabled>
+        </div>
+        <div>
+            <label>سابقه خانوادگی</label>
+            <input class="form-control" value="{{ patient.patient_combo_box_report.get_family_history_display }}" disabled>
+        </div>
+        <div>
+            <label>فعالیت روزانه</label>
+            <input class="form-control" value="{{ patient.patient_combo_box_report.get_daily_activity_display }}" disabled>
+        </div>
+        <div style="grid-column: 1 / span 2;">
+            <label>امتیاز</label>
+            <input class="form-control" value="{{ patient.patient_combo_box_report.point }}" disabled>
+        </div>
+    </div>
+    {% else %}
+    <div class="text-center">
+        <a herf="{% url 'combobox_report_create' patient.id %}" class="btn bg-gradient-info w-100 mt-4 mb-0">وارد نشده، برای ایجاد فرم کلیک کنید</a>
+    </div>
+    {% endif %}
+
+    <h5 class="mt-4 mb-2">فرم ارزیابی سلامت روان</h5>
+    {% if patient.patient_mental_health_report %}
+    <div class="my-grid" style="grid-template-columns: repeat(4, 1fr); background-color: #fff; border: 1px solid #f97316; border-radius: 0.5rem; padding: 20px;">
+        <div>
+            <label>احساس کمبود انرژی</label>
+            <input class="form-control" value="{{ patient.patient_mental_health_report.get_field_1_display }}" disabled>
+        </div>
+        <div>
+            <label>ناتوانی در لذت بردن</label>
+            <input class="form-control" value="{{ patient.patient_mental_health_report.get_field_2_display }}" disabled>
+        </div>
+        <div>
+            <label>احساس بی‌ارزشی</label>
+            <input class="form-control" value="{{ patient.patient_mental_health_report.get_field_3_display }}" disabled>
+        </div>
+        <div>
+            <label>احساس پوچی یا درماندگی</label>
+            <input class="form-control" value="{{ patient.patient_mental_health_report.get_field_4_display }}" disabled>
+        </div>
+        <div>
+            <label>ناامیدی نسبت به آینده</label>
+            <input class="form-control" value="{{ patient.patient_mental_health_report.get_field_5_display }}" disabled>
+        </div>
+        <div>
+            <label>بی‌انگیزگی</label>
+            <input class="form-control" value="{{ patient.patient_mental_health_report.get_field_6_display }}" disabled>
+        </div>
+        <div>
+            <label>احساس یأس</label>
+            <input class="form-control" value="{{ patient.patient_mental_health_report.get_field_7_display }}" disabled>
+        </div>
+        <div>
+            <label>احساس ترس یا وحشت</label>
+            <input class="form-control" value="{{ patient.patient_mental_health_report.get_field_8_display }}" disabled>
+        </div>
+        <div>
+            <label>تپش قلب شدید</label>
+            <input class="form-control" value="{{ patient.patient_mental_health_report.get_field_9_display }}" disabled>
+        </div>
+        <div>
+            <label>نگرانی شدید بدون دلیل</label>
+            <input class="form-control" value="{{ patient.patient_mental_health_report.get_field_10_display }}" disabled>
+        </div>
+        <div>
+            <label>لرزش یا تعریق</label>
+            <input class="form-control" value="{{ patient.patient_mental_health_report.get_field_11_display }}" disabled>
+        </div>
+        <div>
+            <label>احساس از دست دادن کنترل</label>
+            <input class="form-control" value="{{ patient.patient_mental_health_report.get_field_12_display }}" disabled>
+        </div>
+        <div>
+            <label>نگرانی در بیشتر روزها</label>
+            <input class="form-control" value="{{ patient.patient_mental_health_report.get_field_13_display }}" disabled>
+        </div>
+        <div>
+            <label>احساس اینکه اتفاق بدی در راه است</label>
+            <input class="form-control" value="{{ patient.patient_mental_health_report.get_field_14_display }}" disabled>
+        </div>
+        <div>
+            <label>مشکل در آرام بودن</label>
+            <input class="form-control" value="{{ patient.patient_mental_health_report.get_field_15_display }}" disabled>
+        </div>
+        <div>
+            <label>احساس فشار در کارهای معمولی</label>
+            <input class="form-control" value="{{ patient.patient_mental_health_report.get_field_16_display }}" disabled>
+        </div>
+        <div>
+            <label>تحریک‌پذیری</label>
+            <input class="form-control" value="{{ patient.patient_mental_health_report.get_field_17_display }}" disabled>
+        </div>
+        <div>
+            <label>بی‌تحملی نسبت به مشکلات کوچک</label>
+            <input class="form-control" value="{{ patient.patient_mental_health_report.get_field_18_display }}" disabled>
+        </div>
+        <div>
+            <label>مشکل در آرام شدن</label>
+            <input class="form-control" value="{{ patient.patient_mental_health_report.get_field_19_display }}" disabled>
+        </div>
+        <div>
+            <label>احساس تحت فشار بودن</label>
+            <input class="form-control" value="{{ patient.patient_mental_health_report.get_field_20_display }}" disabled>
+        </div>
+        <div>
+            <label>مشکل در تمرکز</label>
+            <input class="form-control" value="{{ patient.patient_mental_health_report.get_field_21_display }}" disabled>
+        </div>
+        <div>
+            <label>آنالیز افسردگی</label>
+            <input class="form-control" value="{{ patient.patient_mental_health_report.depression_analysis }} ({{ patient.patient_mental_health_report.depression_point }})" disabled>
+        </div>
+        <div>
+            <label>آنالیز اضطراب</label>
+            <input class="form-control" value="{{ patient.patient_mental_health_report.anxiety_analysis }} ({{ patient.patient_mental_health_report.anxiety_point }})" disabled>
+        </div>
+        <div>
+            <label>آنالیز استرس</label>
+            <input class="form-control" value="{{ patient.patient_mental_health_report.stress_analysis }} ({{ patient.patient_mental_health_report.stress_point }})" disabled>
+        </div>
+    </div>
+
+    {% else %}
+    <div class="text-center">
+        <a herf="{% url 'mental_health_report_create' patient.id %}" class="btn bg-gradient-info w-100 mt-4 mb-0">وارد نشده، برای ایجاد فرم کلیک کنید</a>
+    </div>
+    {% endif %}
+
+    <h5 class="mt-4 mb-2">فرم ارزیابی تغذیه</h5>
+    {% if patient.patient_nutrition_report %}
+    <div class="my-grid" style="grid-template-columns: repeat(4, 1fr); background-color: #fff; border: 1px solid #f97316; border-radius: 0.5rem; padding: 20px;">
+        <div>
+            <label>سبزیجات برگدار و غیرنشاسته‌ای</label>
+            <input class="form-control" value="{{ patient.patient_nutrition_report.get_field_1_display }}" disabled>
+        </div>
+        <div>
+            <label>سبزیجات نشاسته‌ای</label>
+            <input class="form-control" value="{{ patient.patient_nutrition_report.get_field_2_display }}" disabled>
+        </div>
+        <div>
+            <label>میوه تازه</label>
+            <input class="form-control" value="{{ patient.patient_nutrition_report.get_field_3_display }}" disabled>
+        </div>
+        <div>
+            <label>غلات کامل</label>
+            <input class="form-control" value="{{ patient.patient_nutrition_report.get_field_4_display }}" disabled>
+        </div>
+        <div>
+            <label>غلات تصفیه‌شده</label>
+            <input class="form-control" value="{{ patient.patient_nutrition_report.get_field_5_display }}" disabled>
+        </div>
+        <div>
+            <label>لبنیات کم‌چرب یا جایگزین غنی‌شده</label>
+            <input class="form-control" value="{{ patient.patient_nutrition_report.get_field_6_display }}" disabled>
+        </div>
+        <div>
+            <label>پروتئین‌های کم‌چرب</label>
+            <input class="form-control" value="{{ patient.patient_nutrition_report.get_field_7_display }}" disabled>
+        </div>
+        <div>
+            <label>گوشت قرمز و فرآوری‌شده</label>
+            <input class="form-control" value="{{ patient.patient_nutrition_report.get_field_8_display }}" disabled>
+        </div>
+        <div>
+            <label>حبوبات (عدس، لوبیا، نخود)</label>
+            <input class="form-control" value="{{ patient.patient_nutrition_report.get_field_9_display }}" disabled>
+        </div>
+        <div>
+            <label>آجیل و دانه‌ها</label>
+            <input class="form-control" value="{{ patient.patient_nutrition_report.get_field_10_display }}" disabled>
+        </div>
+        <div>
+            <label>روغن‌های سالم (مثل روغن زیتون)</label>
+            <input class="form-control" value="{{ patient.patient_nutrition_report.get_field_11_display }}" disabled>
+        </div>
+        <div>
+            <label>غذاهای سرخ‌شده یا فست‌فود</label>
+            <input class="form-control" value="{{ patient.patient_nutrition_report.get_field_12_display }}" disabled>
+        </div>
+        <div>
+            <label>نوشیدنی‌های شیرین</label>
+            <input class="form-control" value="{{ patient.patient_nutrition_report.get_field_13_display }}" disabled>
+        </div>
+        <div>
+            <label>شیرینی‌ها و تنقلات شیرین</label>
+            <input class="form-control" value="{{ patient.patient_nutrition_report.get_field_14_display }}" disabled>
+        </div>
+        <div>
+            <label>امتیاز تغذیه</label>
+            <input class="form-control" value="{{ patient.patient_nutrition_report.point }}" disabled>
+        </div>
+        <div>
+            <label>آنالیز تغذیه</label>
+            <input class="form-control" value="{{ patient.patient_nutrition_report.analysis }}" disabled>
+        </div>
+    </div>
+    {% else %}
+    <div class="text-center">
+        <a herf="{% url 'nutrition_report_create' patient.id %}" class="btn bg-gradient-info w-100 mt-4 mb-0">وارد نشده، برای ایجاد فرم کلیک کنید</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

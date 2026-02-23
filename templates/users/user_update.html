@@ -1,0 +1,63 @@
+{% extends 'bases/base.html' %}
+{% load static %}
+
+{% block title %}
+فرم کاربر
+{% endblock %}
+
+{% block page1 %}
+کاربران
+{% endblock %}
+
+{% block page2 %}
+فرم کاربر
+{% endblock %}
+
+{% block contain %}
+<div class="row">
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <h3 style="margin-bottom: 20px;">فرم کاربر</h3>
+
+        {% if form.non_field_errors %}
+        {% for error in form.non_field_errors %}
+        <p class="error">{{ error }}</p>
+        {% endfor %}
+        {% endif %}
+
+        <div class="my-grid">
+            <div>
+                <label>{{ form.first_name.label }}</label>
+                {{ form.first_name }}
+                {% if form.first_name.errors %}
+                {% for error in form.first_name.errors %}
+                <p class="error">{{ error }}</p>
+                {% endfor %}
+                {% endif %}
+            </div>
+            <div>
+                <label>{{ form.last_name.label }}</label>
+                {{ form.last_name }}
+                {% if form.last_name.errors %}
+                {% for error in form.last_name.errors %}
+                <p class="error">{{ error }}</p>
+                {% endfor %}
+                {% endif %}
+            </div>
+            <div>
+                <label>{{ form.level.label }}</label>
+                {{ form.level }}
+                {% if form.level.errors %}
+                {% for error in form.level.errors %}
+                <p class="error">{{ error }}</p>
+                {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="text-center">
+            <button type="submit" class="btn bg-gradient-info w-100 mt-4 mb-0">ثبت جزئیات کاربر</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

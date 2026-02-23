@@ -1,0 +1,189 @@
+{% extends 'bases/base.html' %}
+{% load static %}
+
+{% block title %}
+فرم پرستاری
+{% endblock %}
+
+{% block page1 %}
+فرم های ارزیابی
+{% endblock %}
+
+{% block page2 %}
+فرم پرستاری
+{% endblock %}
+
+{% block contain %}
+<div class="row">
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <h3 style="margin-bottom: 20px;">فرم پرستاری</h3>
+
+        {% if form.non_field_errors %}
+        {% for error in form.non_field_errors %}
+        <p class="error">{{ error }}</p>
+        {% endfor %}
+        {% endif %}
+
+        <div class="my-grid">
+            <div>
+                <label>{{ form.height.label }}</label>
+                <div class="mb-3">
+                    <input type="number" id="height" name="height" class="form-control"
+                        {% if form.height.value %} value="{{ form.height.value }}" {% endif %}>
+                </div>
+                {% if form.height.errors %}
+                    {% for error in form.height.errors %}<p class="error">{{ error }}</p>{% endfor %}
+                {% endif %}
+            </div>
+
+            <div>
+                <label>{{ form.weight.label }}</label>
+                <div class="mb-3">
+                    <input type="number" id="weight" name="weight" class="form-control"
+                        {% if form.weight.value %} value="{{ form.weight.value }}" {% endif %}>
+                </div>
+                {% if form.weight.errors %}
+                    {% for error in form.weight.errors %}<p class="error">{{ error }}</p>{% endfor %}
+                {% endif %}
+            </div>
+
+            <div>
+                <label>{{ form.abdominal_circumference.label }}</label>
+                <div class="mb-3">
+                    <input type="number" id="abdominal_circumference" name="abdominal_circumference" class="form-control"
+                        {% if form.abdominal_circumference.value %} value="{{ form.abdominal_circumference.value }}" {% endif %}>
+                </div>
+                {% if form.abdominal_circumference.errors %}
+                    {% for error in form.abdominal_circumference.errors %}<p class="error">{{ error }}</p>{% endfor %}
+                {% endif %}
+            </div>
+
+            <div>
+                <label>{{ form.hips_circumference.label }}</label>
+                <div class="mb-3">
+                    <input type="number" id="hips_circumference" name="hips_circumference" class="form-control"
+                        {% if form.hips_circumference.value %} value="{{ form.hips_circumference.value }}" {% endif %}>
+                </div>
+                {% if form.hips_circumference.errors %}
+                    {% for error in form.hips_circumference.errors %}<p class="error">{{ error }}</p>{% endfor %}
+                {% endif %}
+            </div>
+        </div>
+
+        <h5 class="mt-4 mb-2">سوابق بیماری</h5>
+        <div class="my-grid">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="diabetes" name="diabetes"
+                    {% if form.diabetes.value %} checked {% endif %}>
+                <label class="form-check-label" for="diabetes">{{ form.diabetes.label }}</label>
+            </div>
+
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="high_blood_pressure" name="high_blood_pressure"
+                    {% if form.high_blood_pressure.value %} checked {% endif %}>
+                <label class="form-check-label" for="high_blood_pressure">{{ form.high_blood_pressure.label }}</label>
+            </div>
+
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="ischemic_heart_disease" name="ischemic_heart_disease"
+                    {% if form.ischemic_heart_disease.value %} checked {% endif %}>
+                <label class="form-check-label" for="ischemic_heart_disease">{{ form.ischemic_heart_disease.label }}</label>
+            </div>
+
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="smoking" name="smoking"
+                    {% if form.smoking.value %} checked {% endif %}>
+                <label class="form-check-label" for="smoking">{{ form.smoking.label }}</label>
+            </div>
+
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="asthma" name="asthma"
+                    {% if form.asthma.value %} checked {% endif %}>
+                <label class="form-check-label" for="asthma">{{ form.asthma.label }}</label>
+            </div>
+
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="allergy" name="allergy"
+                    {% if form.allergy.value %} checked {% endif %}>
+                <label class="form-check-label" for="allergy">{{ form.allergy.label }}</label>
+            </div>
+
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="menopause_in_women" name="menopause_in_women"
+                    {% if form.menopause_in_women.value %} checked {% endif %}>
+                <label class="form-check-label" for="menopause_in_women">{{ form.menopause_in_women.label }}</label>
+            </div>
+
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="physical_disability" name="physical_disability"
+                    {% if form.physical_disability.value %} checked {% endif %}>
+                <label class="form-check-label" for="physical_disability">{{ form.physical_disability.label }}</label>
+            </div>
+
+            <div style="grid-column: 1 / span 4;">
+                <label>{{ form.other_diseases.label }}</label>
+                <div class="mb-3">
+                    {{ form.other_diseases }}
+                </div>
+            </div>
+        </div>
+
+        <h5 class="mt-4 mb-2">ثبت فشار خون</h5>
+        <div class="my-grid">
+            <div>
+                <label>{{ form.systolic_1.label }}</label>
+                <input type="number" id="systolic_1" name="systolic_1" class="form-control"
+                    {% if form.systolic_1.value %} value="{{ form.systolic_1.value }}" {% endif %}>
+            </div>
+            <div>
+                <label>{{ form.diastolic_1.label }}</label>
+                <input type="number" id="diastolic_1" name="diastolic_1" class="form-control"
+                    {% if form.diastolic_1.value %} value="{{ form.diastolic_1.value }}" {% endif %}>
+            </div>
+            <div>
+                <label>{{ form.systolic_2.label }}</label>
+                <input type="number" id="systolic_2" name="systolic_2" class="form-control"
+                    {% if form.systolic_2.value %} value="{{ form.systolic_2.value }}" {% endif %}>
+            </div>
+            <div>
+                <label>{{ form.diastolic_2.label }}</label>
+                <input type="number" id="diastolic_2" name="diastolic_2" class="form-control"
+                    {% if form.diastolic_2.value %} value="{{ form.diastolic_2.value }}" {% endif %}>
+            </div>
+        </div>
+
+        <h5 class="mt-4 mb-2">نتایج آزمایشات</h5>
+        <div class="my-grid">
+            <div>
+                <label>{{ form.FBS.label }}</label>
+                <input type="number" id="FBS" name="FBS" class="form-control"
+                    {% if form.FBS.value %} value="{{ form.FBS.value }}" {% endif %}>
+            </div>
+            <div>
+                <label>{{ form.HbA1c.label }}</label>
+                <input type="number" step="0.1" id="HbA1c" name="HbA1c" class="form-control"
+                    {% if form.HbA1c.value %} value="{{ form.HbA1c.value }}" {% endif %}>
+            </div>
+            <div>
+                <label>{{ form.LDL.label }}</label>
+                <input type="number" id="LDL" name="LDL" class="form-control"
+                    {% if form.LDL.value %} value="{{ form.LDL.value }}" {% endif %}>
+            </div>
+            <div>
+                <label>{{ form.HDL.label }}</label>
+                <input type="number" id="HDL" name="HDL" class="form-control"
+                    {% if form.HDL.value %} value="{{ form.HDL.value }}" {% endif %}>
+            </div>
+            <div style="grid-column: 1 / span 4;">
+                <label>{{ form.other_tests.label }}</label>
+                {{ form.other_tests }}
+            </div>
+        </div>
+
+        <div class="text-center">
+            <button type="submit" class="btn bg-gradient-info w-100 mt-4 mb-0">ثبت جزئیات فرم پرستاری</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

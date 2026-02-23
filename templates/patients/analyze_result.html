@@ -1,0 +1,50 @@
+{% extends 'bases/base.html' %}
+{% load static %}
+
+{% block title %}
+آنالیز بیماران
+{% endblock %}
+
+{% block page1 %}
+آنالیز
+{% endblock %}
+
+{% block page2 %}
+بیماران
+{% endblock %}
+
+{% block contain %}
+<div class="row">
+    <h4 class="mb-4">{{ result.name }}</h4>
+    <div class="col-12" style="display: flex;">
+        <div style="width: 48%; margin: auto; border-radius: 0.75rem; box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1); background-color: #FBFBFB; padding:20px;">
+            <h6>پراکندگی زنان و مردان در بیماری ها</h6>
+            <canvas id="diseasesChart"></canvas>
+        </div>
+        <div style="width: 48%; margin: auto; border-radius: 0.75rem; box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1); background-color: #FBFBFB; padding:20px;">
+            <h6>مقایسه زنان و مردان در نتایج ارزیابی تغذیه</h6>
+            <canvas id="nutritionChart"></canvas>
+        </div>
+    </div>
+    <div class="col-12 mt-4" style="display: flex;">
+        <div style="width: 31%; margin: auto; border-radius: 0.75rem; box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1); background-color: #FBFBFB; padding:20px;">
+            <h6>نسبت زنان به مردان در نتایج ارزیابی افسردگی</h6>
+            <canvas id="depressionChart"></canvas>
+        </div>
+        <div style="width: 31%; margin: auto; border-radius: 0.75rem; box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1); background-color: #FBFBFB; padding:20px;">
+            <h6>نسبت زنان به مردان در نتایج ارزیابی اضطراب</h6>
+            <canvas id="anxietyChart"></canvas>
+        </div>
+        <div style="width: 31%; margin: auto; border-radius: 0.75rem; box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1); background-color: #FBFBFB; padding:20px;">
+            <h6>نسبت زنان به مردان در نتایج ارزیابی استرس</h6>
+            <canvas id="stressChart"></canvas>
+        </div>
+    </div>
+</div>
+
+{{ result.analysis|json_script:"analysisData" }}
+<script src="{% static 'js/charts/diseases_chart.js' %}"></script>
+<script src="{% static 'js/charts/mental_chart.js' %}"></script>
+<script src="{% static 'js/charts/nutrition_chart.js' %}"></script>
+
+{% endblock %}
